@@ -19,9 +19,12 @@
 
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as AuthPrompt from 'resource:///org/gnome/shell/gdm/authPrompt.js';
-import * as GdmUtil from 'resource:///org/gnome/shell/gdm/util.js';
+import {PACKAGE_VERSION} from 'resource:///org/gnome/shell/misc/config.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import Gio from 'gi://Gio';
+
+const userVerifierModule = parseInt(PACKAGE_VERSION) >= 51 ? 'userVerifier' : 'util';
+const {ShellUserVerifier} = await import(`resource:///org/gnome/shell/gdm/${userVerifierModule}.js`);
 
 const SystemdLoginSessionIface = `
 <node>
@@ -35,7 +38,7 @@ const SystemdLoginSession = Gio.DBusProxy.makeProxyWrapper(SystemdLoginSessionIf
 
 import * as Dcv from './dcv.js';
 
-let DcvShellUserVerifier = class DcvShellUserVerifier extends GdmUtil.ShellUserVerifier {
+let DcvShellUserVerifier = class DcvShellUserVerifier extends ShellUserVerifier {
     constructor(client, params, sessionId) {
         super(client, params);
         this.addCredentialManager(Dcv.SERVICE_NAME, Dcv.getDcvCredentialsManager(sessionId));
