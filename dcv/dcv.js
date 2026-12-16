@@ -24,7 +24,7 @@ const dbusName = 'com.nicesoftware.DcvServer';
 const dbusPath = '/com/nicesoftware/DcvServer';
 const dbusInterface = 'com.nicesoftware.DcvServer.Credentials';
 
-export const SERVICE_NAME = 'dcv-graphical-sso';
+export const SERVICE_NAME = 'gdm-dcv-graphical-sso';
 
 const DcvCredentialsIface = `<node>
 <interface name="${dbusInterface}">
